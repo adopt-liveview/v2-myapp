@@ -9,6 +9,13 @@ defmodule MyappWeb.PageLive do
   def render(assigns) do
     ~H"""
     Hello {@name}
+
+    <input type="button" value="Reverse" phx-click="reverse" />
     """
+  end
+
+  def handle_event("reverse", _params, socket) do
+    socket = assign(socket, name: String.reverse(socket.assigns.name))
+    {:noreply, socket}
   end
 end
