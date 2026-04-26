@@ -1,16 +1,28 @@
 defmodule MyappWeb.PageLive do
   use MyappWeb, :live_view
 
-  def mount(params, _session, socket) do
-    admin? = params["admin_mode"] == "secret123"
-    socket = assign(socket, :admin?, admin?)
-    {:ok, socket}
+  def handle_params(params, _uri, socket) do
+    tab = params["tab"] || "home"
+    socket = assign(socket, tab: tab)
+    {:noreply, socket}
   end
 
   def render(assigns) do
     ~H"""
-    <h1>Welcome to my Website!</h1>
-    <.link :if={@admin?} navigate={~p"/admin"}>Go to admin panel</.link>
+    <div>
+      <%= case @tab do %>
+        <% "home" -> %>
+          <p>You're on my personal page!</p>
+        <% "about" -> %>
+          <p>Hi, I'm a LiveView developer!</p>
+        <% "contact" -> %>
+          <p>Mail me to bot [at] company [dot] com</p>
+      <% end %>
+    </div>
+
+    <.link :if={@tab != "home"} patch={~p"/"}>Go to home</.link>
+    <.link :if={@tab != "about"} patch={~p"/tab/about"}>Go to about</.link>
+    <.link :if={@tab != "contact"} patch={~p"/tab/contact"}>Go to contact</.link>
     """
   end
 end

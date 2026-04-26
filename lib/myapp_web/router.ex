@@ -17,7 +17,8 @@ defmodule MyappWeb.Router do
   scope "/", MyappWeb do
     pipe_through :browser
 
-    live "/", PageLive, :home
+    live "/", PageLive, :show
+    live "/tab/:tab", PageLive, :show
     live "/other", OtherPageLive, :other
     live "/blog/:slug", BlogLive, :index
   end
