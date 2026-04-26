@@ -1,21 +1,10 @@
 defmodule MyappWeb.PageLive do
   use MyappWeb, :live_view
 
-  def mount(_params, _session, socket) do
-    socket = assign(socket, name: "Lubien")
-    {:ok, socket}
-  end
-
   def render(assigns) do
     ~H"""
-    Hello {@name}
-
-    <input type="button" value="Reverse" phx-click="reverse" />
+    <h1>PageLive</h1>
+    <.link navigate={~p"/other"}>Go to other</.link>
     """
-  end
-
-  def handle_event("reverse", _params, socket) do
-    socket = assign(socket, name: String.reverse(socket.assigns.name))
-    {:noreply, socket}
   end
 end
