@@ -1,28 +1,23 @@
 defmodule MyappWeb.PageLive do
   use MyappWeb, :live_view
 
-  def handle_params(params, _uri, socket) do
-    tab = params["tab"] || "home"
-    socket = assign(socket, tab: tab)
-    {:noreply, socket}
-  end
-
   def render(assigns) do
     ~H"""
-    <div>
-      <%= case @tab do %>
-        <% "home" -> %>
-          <p>You're on my personal page!</p>
-        <% "about" -> %>
-          <p>Hi, I'm a LiveView developer!</p>
-        <% "contact" -> %>
-          <p>Mail me to bot [at] company [dot] com</p>
-      <% end %>
-    </div>
+    <.my_button color="blue">Default</.my_button>
+    <.my_button color="green">Green</.my_button>
+    <.my_button color="red">Red</.my_button>
+    <.my_button color="yellow">Yellow</.my_button>
+    """
+  end
 
-    <.link :if={@tab != "home"} patch={~p"/"}>Go to home</.link>
-    <.link :if={@tab != "about"} patch={~p"/tab/about"}>Go to about</.link>
-    <.link :if={@tab != "contact"} patch={~p"/tab/contact"}>Go to contact</.link>
+  def my_button(assigns) do
+    ~H"""
+    <button
+      type="button"
+      class={"text-white bg-#{@color}-700 hover:bg-#{@color}-800 focus:ring-4 focus:ring-#{@color}-300 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 dark:bg-#{@color}-600 dark:hover:bg-#{@color}-700 focus:outline-none dark:focus:ring-#{@color}-800"}
+    >
+      {render_slot(@inner_block)}
+    </button>
     """
   end
 end
