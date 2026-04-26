@@ -3,8 +3,11 @@ defmodule MyappWeb.PageLive do
 
   def render(assigns) do
     ~H"""
-    <h1>PageLive</h1>
-    <.link navigate={~p"/other"}>Go to other</.link>
+    <h1>Welcome to my Website!</h1>
+    <ul>
+      <li><.link navigate={~p"/blog/dolphins"}>Read about dolphins</.link></li>
+      <li><.link navigate={~p"/blog/elephants"}>Read about elephants</.link></li>
+    </ul>
     """
   end
 end
