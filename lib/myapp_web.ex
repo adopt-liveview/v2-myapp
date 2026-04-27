@@ -86,6 +86,7 @@ defmodule MyappWeb do
       import Phoenix.HTML
       # Core UI components
       import MyappWeb.CoreComponents
+      import MyappWeb.MyCoreComponents
 
       # Common modules used in templates
       alias Phoenix.LiveView.JS
