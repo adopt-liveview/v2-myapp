@@ -2,26 +2,17 @@ defmodule MyappWeb.MyCoreComponents do
   use MyappWeb, :verified_routes
   use Phoenix.Component
 
-  slot :inner_block, required: true
+  slot :title
+  slot :subtitle
+  slot :inner_block
 
   def hero(assigns) do
     ~H"""
     <div class="bg-gray-800 text-white py-20">
       <div class="container mx-auto text-center">
-        <h1 class="text-4xl font-bold">{render_slot(@inner_block)}</h1>
-        <p class="mt-4 text-lg">My personal website</p>
-        <.link
-          class="mt-8 bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded mr-2"
-          navigate={~p"/"}
-        >
-          Homepage
-        </.link>
-        <.link
-          class="mt-8 bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded"
-          navigate={~p"/other"}
-        >
-          Get Started
-        </.link>
+        <h1 class="text-4xl font-bold">{render_slot(@title)}</h1>
+        <p class="mt-4 text-lg">{render_slot(@subtitle)}</p>
+        {render_slot(@inner_block)}
       </div>
     </div>
     """

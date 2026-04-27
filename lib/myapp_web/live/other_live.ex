@@ -3,10 +3,11 @@ defmodule MyappWeb.OtherPageLive do
 
   def render(assigns) do
     ~H"""
-    <.hero>OtherPageLive</.hero>
-    <.my_button color="blue">
-      My other button
-    </.my_button>
+    <.hero>
+      <:title>OtherPageLive</:title>
+      <:subtitle>You're on the first step!</:subtitle>
+    </.hero>
+    <.link navigate={~p"/"}>Go to home</.link>
     """
   end
 end
