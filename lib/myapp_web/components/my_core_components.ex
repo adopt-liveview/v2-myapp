@@ -50,4 +50,21 @@ defmodule MyappWeb.MyCoreComponents do
     </button>
     """
   end
+
+  attr :terms, :list, required: true
+  slot :dt, required: true
+  slot :dd, required: true
+
+  def dl(assigns) do
+    ~H"""
+    <dl class="max-w-xs mx-auto">
+      <div class="grid grid-cols-1 gap-y-2">
+        <div :for={item <- @terms} class="border-b border-gray-300">
+          <dt class="text-lg font-semibold">{render_slot(@dt, item)}</dt>
+          <dd class="text-gray-600">{render_slot(@dd, item)}</dd>
+        </div>
+      </div>
+    </dl>
+    """
+  end
 end
