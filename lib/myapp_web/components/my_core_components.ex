@@ -67,4 +67,14 @@ defmodule MyappWeb.MyCoreComponents do
     </dl>
     """
   end
+
+  attr :field, Phoenix.HTML.FormField, required: true
+  attr :type, :string, default: "text"
+  attr :rest, :global, include: ~w(placeholder type)
+
+  def my_input(assigns) do
+    ~H"""
+    <input type={@type} id={@field.id} name={@field.name} {@rest} />
+    """
+  end
 end
