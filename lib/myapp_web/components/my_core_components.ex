@@ -2,7 +2,10 @@ defmodule MyappWeb.MyCoreComponents do
   use MyappWeb, :verified_routes
   use Phoenix.Component
 
-  slot :title
+  slot :title do
+    attr :class, :string
+  end
+
   slot :subtitle
   slot :inner_block
 
@@ -10,7 +13,9 @@ defmodule MyappWeb.MyCoreComponents do
     ~H"""
     <div class="bg-gray-800 text-white py-20">
       <div class="container mx-auto text-center">
-        <h1 class="text-4xl font-bold">{render_slot(@title)}</h1>
+        <h1 :for={title_slot <- @title} class={["text-4xl font-bold", Map.get(title_slot, :class)]}>
+          {render_slot(title_slot)}
+        </h1>
         <p class="mt-4 text-lg">{render_slot(@subtitle)}</p>
         {render_slot(@inner_block)}
       </div>
