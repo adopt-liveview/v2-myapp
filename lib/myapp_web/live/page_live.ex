@@ -1,34 +1,22 @@
 defmodule MyappWeb.PageLive do
   use MyappWeb, :live_view
 
-  @initial_state %{
-    "name" => "",
-    "description" => ""
-  }
+  alias Myapp.Products.Product
 
   def mount(_params, _session, socket) do
-    form = to_form(@initial_state, as: :product)
+    form =
+      Product.changeset(%Product{})
+      |> to_form()
+
     {:ok, assign(socket, form: form)}
   end
 
   def handle_event("validate_product", %{"product" => product_params}, socket) do
-    errors = []
+    form =
+      Product.changeset(%Product{}, product_params)
+      |> Map.put(:action, :validate)
+      |> to_form()
 
-    errors =
-      if product_params["name"] == "" do
-        Keyword.put(errors, :name, "can't be blank")
-      else
-        errors
-      end
-
-    errors =
-      if product_params["description"] == "" do
-        Keyword.put(errors, :description, "can't be blank")
-      else
-        errors
-      end
-
-    form = to_form(product_params, as: :product, errors: errors)
     {:noreply, assign(socket, form: form)}
   end
 
@@ -39,18 +27,18 @@ defmodule MyappWeb.PageLive do
 
   def render(assigns) do
     ~H"""
-    <div class="bg-grey-100">
+    <div>
       <.form
         for={@form}
         phx-change="validate_product"
         phx-submit="create_product"
         class="flex flex-col max-w-96 mx-auto p-24"
       >
-        <h1 class="text-blue-500">Creating a product</h1>
-        <.my_input field={@form[:name]} placeholder="Name" />
-        <.my_input field={@form[:description]} placeholder="Description" />
+        <h1>Creating a product</h1>
+        <.input field={@form[:name]} placeholder="Name" />
+        <.input field={@form[:description]} placeholder="Description" />
 
-        <button type="submit">Send</button>
+        <.button type="submit">Send</.button>
       </.form>
     </div>
     """
